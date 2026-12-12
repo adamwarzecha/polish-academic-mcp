@@ -1,0 +1,42 @@
+name: PAMCP upstream sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: pamcp-upstream-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'adamwarzecha/polish-academic-mcp' && github.ref == 'refs/heads/private-cloud'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fast-forward upstream mirror and report pending integration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          gh auth setup-git
+          git remote add origin https://github.com/adamwarzecha/polish-academic-mcp.git
+          git remote add upstream https://github.com/asterixix/polish-academic-mcp.git
+          git fetch --no-tags origin main private-cloud
+          git fetch --no-tags upstream main
+          old=$(git rev-parse origin/main)
+          new=$(git rev-parse upstream/main)
+          git merge-base --is-ancestor "$old" "$new" || { echo "::error::main diverged; manual review required"; exit 1; }
+          if [ "$old" != "$new" ]; then
+            git push origin "$new:refs/heads/main"
+          fi
+          pending=$(git rev-list --count origin/private-cloud.."$new")
+          {
+            echo "## Upstream mirror"
+            echo "Previous: $old"
+            echo "Upstream: $new"
+            echo "Commits awaiting review in private-cloud: $pending"
+            echo "No merge into private-cloud and no Cloudflare deployment."
+          } >> "$GITHUB_STEP_SUMMARY"
