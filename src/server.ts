@@ -101,6 +101,7 @@ import {
 } from "./tools/warszawa-lublin-ap.js";
 import { registerAgadTools, registerPostdiplomaTools } from "./tools/agad-postdiploma.js";
 import { registerKrakowMsipTools, registerKrakowOdTools, registerKrakowStrategiaTools } from "./tools/krakow.js";
+import { registerYoutubeTools } from "./tools/youtube.js";
 import { registerNbpTools } from "./tools/nbp.js";
 import { registerGiosTools } from "./tools/gios.js";
 import { registerEurostatTools } from "./tools/eurostat.js";
@@ -133,6 +134,7 @@ type RegisterFn = (server: McpServer, env: Env) => void;
 
 // Record over SourceId: adding a source to src/sources.ts without mapping it here fails to compile.
 const REGISTER: Record<SourceId, RegisterFn> = {
+  youtube: registerYoutubeTools,
   bn: registerBibliotekaTools,
   katalog_bn: registerKatalogBnTools,
   rcin: registerRcinTools,
@@ -252,6 +254,7 @@ export interface ServerOptions {
 }
 
 const KEY_SOURCES: Partial<Record<SourceId, string>> = {
+  youtube: "YOUTUBE_API_KEY",
   europeana: "EUROPEANA_API_KEY",
   ceidg: "CEIDG_TOKEN",
   uprp: "UPRP_API_KEY",
@@ -261,6 +264,7 @@ const KEY_SOURCES: Partial<Record<SourceId, string>> = {
 /** Źródła, które bez klucza w środowisku nie mogą działać. */
 export function missingCredentialSources(env: Env): Set<SourceId> {
   const missing = new Set<SourceId>();
+  if (!env.YOUTUBE_API_KEY?.trim()) missing.add("youtube");
   if (!(env.PBN_APP_ID && env.PBN_APP_TOKEN)) missing.add("pbn");
   if (!env.EUROPEANA_API_KEY) missing.add("europeana");
   if (!env.CEIDG_TOKEN) missing.add("ceidg");
