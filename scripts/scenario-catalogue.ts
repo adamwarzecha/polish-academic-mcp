@@ -33,6 +33,18 @@ export interface Scenario {
 
 export const SCENARIOS: Scenario[] = [
   {
+    id: "youtube-public-video",
+    source: "youtube",
+    question: "Publiczne materiały NASA: wyszukanie, metadane, komentarze i odpowiedzi, jeżeli dostępne.",
+    steps: [
+      { tool: "youtube_search", args: { query: "NASA", limit: 5 }, capture: { vid: '"id"\\s*:\\s*"([A-Za-z0-9_-]{11})"', chan: '"channelId"\\s*:\\s*"(UC[A-Za-z0-9_-]{22})"' } },
+      { tool: "youtube_get_video", args: { id: "$vid" } },
+      { tool: "youtube_get_channel", args: { id: "$chan" } },
+      { tool: "youtube_comment_threads", args: { id: "$vid", limit: 10 }, capture: { parent: '"topLevelComment"\\s*:\\s*\\{\\s*"id"\\s*:\\s*"([^"]+)"' } },
+      { tool: "youtube_comment_replies", args: { id: "$parent", limit: 5 } },
+    ],
+  },
+  {
     id: "bn-otwarty-dostep",
     source: "bn",
     question: "Artykuł o otwartym dostępie w polskich czasopismach i jego PDF.",
