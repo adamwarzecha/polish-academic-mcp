@@ -64,6 +64,7 @@ export interface CapturedTool {
 }
 
 export const PRIMARY_SEARCH_TOOL_BY_SOURCE: Partial<Record<SourceId, string | null>> = {
+  youtube: "youtube_search",
   // null marks sources with no keyword search. Native operations remain available explicitly.
   karta: null,
   krs: null,
@@ -163,6 +164,7 @@ export const PRIMARY_SEARCH_TOOL_BY_SOURCE: Partial<Record<SourceId, string | nu
 };
 
 export const PRIMARY_GET_TOOL_BY_SOURCE: Partial<Record<SourceId, string | null>> = {
+  youtube: "youtube_get_video",
   niw_opp: null,
   nbp: "nbp_get_rates",
   vat: "vat_get_entity",
@@ -660,7 +662,7 @@ function describeToolSchema(schema: Record<string, z.ZodTypeAny>): Record<string
   return out;
 }
 
-const CATEGORY_KEYS = ["nauka", "dane", "prawo", "normy", "kultura"] as const satisfies readonly SourceGroup[];
+const CATEGORY_KEYS = ["nauka", "dane", "prawo", "normy", "kultura", "media"] as const satisfies readonly SourceGroup[];
 
 const ROUTER_READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,
@@ -728,7 +730,7 @@ export function registerRouterTools(
         .enum(CATEGORY_KEYS)
         .optional()
         .describe(
-          "Kategoria tematyczna źródeł do wyświetlenia: nauka, dane, prawo, normy lub kultura.",
+          "Kategoria tematyczna źródeł do wyświetlenia: nauka, dane, prawo, normy, kultura lub media.",
         ),
       source: z
         .string()
@@ -852,7 +854,7 @@ export function registerRouterTools(
         .enum(CATEGORY_KEYS)
         .optional()
         .describe(
-          "Kategoria tematyczna baz do równoległego przeszukania: nauka, dane, prawo, normy lub kultura.",
+          "Kategoria tematyczna baz do równoległego przeszukania: nauka, dane, prawo, normy, kultura lub media.",
         ),
       sources: z
         .array(z.string())
