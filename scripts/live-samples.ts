@@ -1,5 +1,11 @@
 /** Minimal schema-valid arguments used by the live smoke runner. */
 export const LIVE_SAMPLE_ARGS: Record<string, Record<string, unknown>> = {
+  youtube_search: { query: "NASA", limit: 2 },
+  youtube_get_video: { id: "21X5lGlDOfg" }, // sample candidate; verify at live run
+  youtube_get_channel: { id: "UCLA_DiR1FfKNvjuUpBHmylQ" }, // sample candidate; verify at live run
+  youtube_comment_threads: { id: "21X5lGlDOfg", limit: 2 },
+  // Replies require an actual parent ID; use scenario discovery rather than this sentinel.
+  youtube_comment_replies: { id: "REPLACE_WITH_LIVE_PARENT_ID", limit: 2 },
   // ── DSpace 7 repos (AGH, AMU, ICM, RUJ, UAFM) ───────────────────────────
   // schema: query(required), page(0-based, default 0), size(1-50, default 10)
   // optional filters: author, subject, language, itemtype, has_full_text, etc.
