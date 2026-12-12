@@ -199,6 +199,11 @@ const expectedToolNames = [
   "wiedza_search_norms",
   "wikihum_get_entity",
   "wikihum_search",
+  "youtube_comment_replies",
+  "youtube_comment_threads",
+  "youtube_get_channel",
+  "youtube_get_video",
+  "youtube_search",
   "wolnelektury_filter_books",
   "wolnelektury_get_book",
   "wolnelektury_get_collection",
@@ -368,7 +373,7 @@ test("handshake MCP zgłasza wersję serwera 1.5.0", () => {
   assert.equal(client.getServerVersion()?.version, targetVersion);
 });
 
-test("tools/list zachowuje dokładnie 197 stabilnych identyfikatorów", () => {
+test("tools/list zachowuje dokładnie 202 stabilne identyfikatorów", () => {
   assert.deepEqual(tools.map(({ name }) => name).sort(), [...expectedToolNames]);
 });
 
