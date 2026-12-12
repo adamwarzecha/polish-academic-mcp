@@ -43,7 +43,7 @@ Jeśli Node.js nie ma lub jest starszy, przerwij i poproś użytkownika o instal
 
 Domyślnie serwer wystawia trzy narzędzia routera, więc limity narzędzi aplikacji nie mają znaczenia. Zakres baz ogranicz tylko wtedy, gdy użytkownik chce przeszukiwać mniej baz. Przy `--mode=granular` pamiętaj o limitach: Cursor ok. 40 narzędzi, Windsurf 100, VS Code 128, łącznie ze wszystkich serwerów.
 
-Grupy obejmują `nauka`, `dane`, `prawo`, `normy` i `kultura`. Aktualne bazy i ich liczby narzędzi wypisuje `npx -y polish-academic-mcp --list-sources`.
+Grupy obejmują `nauka`, `dane`, `prawo`, `normy`, `kultura` i `media`. Aktualne bazy i ich liczby narzędzi wypisuje `npx -y polish-academic-mcp --list-sources`.
 
 ### 4. Pokaż plan, potem zapisz
 
@@ -123,6 +123,7 @@ Jeśli sam jesteś klientem MCP z dostępem do tego serwera (np. Claude Code po 
 | `nbp_`, `gios_`, `eurostat_` | kursy NBP, jakość powietrza GIOŚ, Eurostat | dane |
 | `vat_` | wykaz podatników VAT (tylko serwer lokalny) | prawo |
 | `re3data_` | rejestr repozytoriów danych | nauka |
+| `youtube_` | Publiczne filmy, kanały, komentarze (wymaga `YOUTUBE_API_KEY`) | media |
 | `europeana_` | Europeana (wymaga `EUROPEANA_API_KEY`) | kultura |
 | `polona_` | Polona, Biblioteka Narodowa | kultura |
 | `mnk_`, `mnw_` | Muzea Narodowe w Krakowie i Warszawie | kultura |
