@@ -94,7 +94,7 @@ export function helpText(version: string): string {
     `  ${PACKAGE_NAME} --help                 wyświetla tę pomoc`,
     `  ${PACKAGE_NAME} --version              wyświetla wersję`,
     "",
-    "Grupy baz: nauka, dane, prawo, normy, kultura (lub id pojedynczej bazy, np. bn, isap; -saos wyklucza).",
+    "Grupy baz: nauka, dane, prawo, normy, kultura, media (lub id pojedynczej bazy, np. bn, isap; -saos wyklucza).",
     "Dokumentacja: https://github.com/asterixix/polish-academic-mcp#readme",
     "",
   ].join("\n");
