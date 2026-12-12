@@ -52,3 +52,6 @@ cloud/public/assets/
 coverage/
 .playwright-mcp/
 .nyc_output/
+
+# Private deployment generated config (account-specific)
+cloud/wrangler.private.generated.jsonc
