@@ -5,7 +5,7 @@
 
 Przez ten serwer asystent AI przeszukuje polskie bazy naukowe, publiczne i kulturowe, m.in. Bibliotekę Nauki, Katalog Biblioteki Narodowej, repozytoria uczelni, GUS, ISAP i archiwa. Katalog obejmuje też wybrane bazy zagraniczne, np. arXiv i Europeanę. Serwer tylko odczytuje dane.
 
-Katalog liczy 95 źródeł i 197 operacji. Asystent korzysta z nich przez trzy narzędzia: `list_sources`, `search` i `get_record`. Klucza API wymagają tylko PBN, Europeana, CEIDG, Urząd Patentowy RP i RSPO.
+Katalog prywatnej gałęzi (kandydat) liczy 96 źródeł i 202 operacje. Asystent korzysta z nich przez trzy narzędzia: `list_sources`, `search` i `get_record`. Klucza API wymagają PBN, Europeana, CEIDG, Urząd Patentowy RP, RSPO i YouTube.
 
 Serwer lokalny działa na Twoim komputerze. Aplikacja AI sama uruchamia go w tle, a on łączy się bezpośrednio z bazami.
 
@@ -113,6 +113,7 @@ W obu trybach możesz ograniczyć źródła. Liczby w tabeli to operacje w grupi
 | `dane`    | Bank Danych Lokalnych GUS, dane.gov.pl, NIW, IMGW, Otwarte Dane Miasta Krakowa, MSIP Kraków, Strategia Krakowa — Bank Informacji o Mieście i Metropolii | 39 |
 | `prawo`   | ISAP i eli.gov.pl (akty prawne), SAOS (orzeczenia), Sejm, Biblioteka Sejmowa, dzienniki wojewódzkie, KRS, BZP                                                                                    | 24 |
 | `normy`   | PKN, katalog norm WIEDZA                                                                                                                     | 3         |
+| `media` | YouTube Data API — filmy, kanały, komentarze | 5 |
 | `kultura` | Wolne Lektury, zbiory filmowe i fotograficzne, biblioteki cyfrowe, Archiwa Państwowe, archiwa społeczne i bazy genealogiczne | 75 |
 
 Kreator `setup` pyta o grupy. Ręcznie ustawisz je zmienną `POLISH_ACADEMIC_SOURCES` w sekcji `env` serwera:
@@ -135,7 +136,7 @@ albo argumentem: `"args": ["-y", "polish-academic-mcp", "--sources=nauka,prawo"]
 
 ## Bazy i narzędzia
 
-Tabela pomija część bibliotek cyfrowych, archiwów i baz genealogicznych, np. AGAD, Straty.pl i Szukaj w Archiwach. Wszystkie 197 operacji z parametrami znajdziesz na [pamcp.pl/docs](https://pamcp.pl/docs#operacje).
+Tabela pomija część bibliotek cyfrowych, archiwów i baz genealogicznych, np. AGAD, Straty.pl i Szukaj w Archiwach. Operacje upstream z parametrami znajdziesz na [pamcp.pl/docs](https://pamcp.pl/docs#operacje).
 
 | Narzędzie                           | Baza danych                                                                                            | Opis                                                                                                                                      |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
