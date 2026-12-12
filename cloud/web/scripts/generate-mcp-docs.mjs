@@ -337,6 +337,14 @@ const SOURCE_META = {
     primaryGet: null,
     notes: "Aktualny wykaz organizacji pożytku publicznego uprawnionych do otrzymania 1,5% podatku. Numer KRS z wyniku można wykorzystać w krs_get_organization.",
   },
+  youtube: {
+    portalUrl: "https://www.youtube.com/",
+    apiUrl: "https://youtube.googleapis.com/youtube/v3",
+    protocol: "REST JSON",
+    primarySearch: "youtube_search",
+    primaryGet: "youtube_get_video",
+    notes: "Publiczne filmy, kanały i komentarze. Wymaga YOUTUBE_API_KEY. Paginacja; bez transkrypcji i bez pobierania wideo.",
+  },
   nbp: {
     portalUrl: "https://api.nbp.pl",
     apiUrl: "https://api.nbp.pl/api",
