@@ -215,6 +215,7 @@ const BDL_GEO_ADMIN =
   /\b(województw\w*|powiat\w*|gmin\w*|miast\w*|miasto|metropoli\w*|region\w*|według|wg|poziomie?|terytorialn\w*|w\s+podziale|na\s+poziomie|dla\s+obszaru|małopolsk\w*|mazowieck\w*|śląsk\w*|slask\w*|wielkopolsk\w*|dolnośląsk\w*|dolnoslask\w*|pomorsk\w*|łódzk\w*|lodzk\w*|lubelsk\w*|podkarpack\w*|świętokrzysk\w*|swietokrzysk\w*|podlask\w*|warmińsk\w*|warminsk\w*|mazursk\w*|kujawsk\w*|zachodniopomorsk\w*|opolsk\w*|lubusk\w*|kraków|krakow|warszawa|wrocław|wroclaw|poznań|poznan|gdańsk|gdansk|łódź|lodz|szczecin|lublin|bydgoszcz|białystok|bialystok|katowice|gdynia)\b/gi;
 
 const LITERAL_SOURCES = new Set([
+  "youtube",
   "katalog_bn", "ank", "sejm", "dzienniki",
   "bzp", "nfz", "sudop", "rpl", "gugik", "gdos", "nid", "clarin", "wikihum", "ceidg", "uprp", "rspo",
 ]);
