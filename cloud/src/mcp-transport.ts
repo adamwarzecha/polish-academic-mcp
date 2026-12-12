@@ -67,6 +67,7 @@ function logToolCall(
   args: unknown,
   outcome: { response: unknown; exception?: string; durationMs: number },
 ): void {
+  if (env.PRIVATE_OWNER_ID) return;
   const { status, summary, meta } = describeToolCall(toolName, args, outcome.response, {
     mode: where.mode,
     durationMs: outcome.durationMs,

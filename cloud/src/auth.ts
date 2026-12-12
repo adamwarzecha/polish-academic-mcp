@@ -65,6 +65,7 @@ export async function readSessionUser(env: CloudEnv, request: Request): Promise<
   if (!raw) return null;
   const payload = await verifyPayload<SessionPayload>(sessionSecret(env), raw);
   if (!payload?.uid || !payload.exp || payload.exp < Math.floor(Date.now() / 1000)) return null;
+  if (env.PRIVATE_OWNER_ID && payload.uid !== env.PRIVATE_OWNER_ID) return null;
   return getUserById(env, payload.uid);
 }
 
@@ -172,7 +173,7 @@ export async function handleAuthRoutes(
     if (!user && demo && email === demo.email && password === demo.password) {
       user = await ensureReviewerDemoUser(env);
     }
-    if (!user?.password_hash || !(await verifyPassword(password, user.password_hash))) {
+    if (!user?.password_hash || (env.PRIVATE_OWNER_ID && user.id !== env.PRIVATE_OWNER_ID) || !(await verifyPassword(password, user.password_hash))) {
       return jsonResponse({ error: "Nieprawidłowy email lub hasło." }, { status: 401 });
     }
     const setCookie = await createSessionCookie(env, user.id);

@@ -129,7 +129,7 @@ export default {
       const stack = err instanceof Error ? err.stack?.slice(0, 4000) : undefined;
       console.error(JSON.stringify({ event: "worker_exception", trace_id: traceId, method: request.method, path, error: msg, stack }));
       // logAdminEvent sam łapie błędy D1; zapis po odpowiedzi, żeby awaria bazy nie wydłużała 500.
-      ctx?.waitUntil?.(logAdminEvent(env, "error", "worker.fetch", `${request.method} ${path}: ${msg}`, {
+      if (!env.PRIVATE_OWNER_ID) ctx?.waitUntil?.(logAdminEvent(env, "error", "worker.fetch", `${request.method} ${path}: ${msg}`, {
         trace_id: traceId,
         method: request.method,
         path,

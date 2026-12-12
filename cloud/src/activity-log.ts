@@ -51,6 +51,7 @@ export async function logActivity(
     meta?: Record<string, unknown> | null;
   },
 ): Promise<void> {
+  if (env.PRIVATE_OWNER_ID) return;
   try {
     const subjectHash =
       opts.subjectKind === "anon" && opts.anonKey

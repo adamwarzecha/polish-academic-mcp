@@ -16,6 +16,8 @@ export interface CloudEnv {
   APP_NAME?: string;
   PUBLIC_BASE_URL?: string;
   SESSION_SECRET?: string;
+  /** Optional dedicated owner ID; required by the private entrypoint. */
+  PRIVATE_OWNER_ID?: string;
 
   /** Comma-separated user IDs with /admin access */
   ADMIN_UIDS?: string;

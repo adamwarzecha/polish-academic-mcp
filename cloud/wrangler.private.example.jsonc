@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pamcp-private",
+  "main": "src/private-index.ts",
+  "compatibility_date": "2025-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Keep the worker unreachable until migrations, owner and secret are verified.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "observability": {"enabled": false},
+  // No paid limits override, no cron, no upstream resource identifiers.
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "pamcp-private",
+    "database_id": "REPLACE_WITH_OWN_D1_UUID",
+    "migrations_dir": "migrations"
+  }],
+  "kv_namespaces": [{"binding": "CACHE_KV", "id": "REPLACE_WITH_OWN_KV_ID"}],
+  "vars": {
+    "APP_NAME": "Private Academic MCP",
+    "PUBLIC_BASE_URL": "https://replace.invalid",
+    "PRIVATE_OWNER_ID": "pamcp-owner",
+    "MCP_MONTHLY_LIMIT": "10000",
+    "MCPSPAN_ENABLED": "false"
+  }
+  // Set SESSION_SECRET as a Cloudflare secret, not a var or Git value.
+  // Never configure demo credentials, ORCID or admin analytics keys.
+}

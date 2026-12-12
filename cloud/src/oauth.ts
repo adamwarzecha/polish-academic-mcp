@@ -228,7 +228,7 @@ export async function resolveBearerUser(
   )
     .bind(row.user_id)
     .first<UserRow>();
-  if (!user) return null;
+  if (!user || (env.PRIVATE_OWNER_ID && user.id !== env.PRIVATE_OWNER_ID)) return null;
   return { user, scope: row.scope, clientId: row.client_id };
 }
 
