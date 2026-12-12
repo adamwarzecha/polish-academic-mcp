@@ -119,6 +119,7 @@ function buildEnv(): Env {
     PBN_APP_TOKEN: process.env.PBN_APP_TOKEN,
     PBN_USER_TOKEN: process.env.PBN_USER_TOKEN,
     CORE_API_KEY: process.env.CORE_API_KEY,
+    YOUTUBE_API_KEY: process.env.YOUTUBE_API_KEY,
     EUROPEANA_API_KEY: process.env.EUROPEANA_API_KEY,
     CEIDG_TOKEN: process.env.CEIDG_TOKEN,
     UPRP_API_KEY: process.env.UPRP_API_KEY,
