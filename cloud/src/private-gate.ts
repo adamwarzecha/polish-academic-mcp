@@ -16,7 +16,8 @@ function reject(status: number): Response {
 export function privateGate(request: Request, env: CloudEnv): Response | null {
   const owner = env.PRIVATE_OWNER_ID?.trim();
   const secret = env.SESSION_SECRET?.trim();
-  if (!owner || !secret || secret.length < 43 || secret.startsWith("dev-only-")
+  const password = env.PRIVATE_OWNER_PASSWORD;
+  if (!owner || !password || password.length < 32 || password.length > 256 || !secret || secret.length < 43 || secret.startsWith("dev-only-")
       || env.REVIEWER_DEMO_EMAIL || env.REVIEWER_DEMO_PASSWORD
       || env.ORCID_CLIENT_ID || env.ORCID_CLIENT_SECRET) return reject(503);
   const url = new URL(request.url);

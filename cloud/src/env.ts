@@ -18,6 +18,7 @@ export interface CloudEnv {
   SESSION_SECRET?: string;
   /** Optional dedicated owner ID; required by the private entrypoint. */
   PRIVATE_OWNER_ID?: string;
+  PRIVATE_OWNER_PASSWORD?: string;
 
   /** Comma-separated user IDs with /admin access */
   ADMIN_UIDS?: string;

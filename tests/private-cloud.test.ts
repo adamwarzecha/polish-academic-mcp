@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { privateGate } from "../cloud/src/private-gate.js";
+import { verifyPrivateOwnerPassword } from "../cloud/src/private-owner.js";
 import type { CloudEnv } from "../cloud/src/env.js";
 
 const env = { PRIVATE_OWNER_ID: "pamcp-owner", SESSION_SECRET: "a".repeat(43),
-  PUBLIC_BASE_URL: "https://example.invalid" } as CloudEnv;
+  PRIVATE_OWNER_PASSWORD: "b".repeat(32), PUBLIC_BASE_URL: "https://example.invalid" } as CloudEnv;
 const gate = (path: string, method = "GET", config = env) =>
   privateGate(new Request("https://example.invalid" + path, { method }), config);
 test("private gate permits modern MCP OAuth and login, no other account creation", () => {
@@ -26,4 +27,13 @@ test("private gate requires configuration and canonical origin", () => {
   assert.equal(gate("/mcp","POST",{...env,REVIEWER_DEMO_EMAIL:"test@example.invalid"})?.status,503);
   assert.equal(gate("/mcp","POST",{...env,ORCID_CLIENT_ID:"test"})?.status,503);
   assert.equal(privateGate(new Request("https://other.invalid/mcp"),env)?.status,503);
+});
+
+test("private owner password is mandatory and compared by HMAC", async () => {
+  assert.equal(gate("/mcp","POST",{...env,PRIVATE_OWNER_PASSWORD:undefined})?.status,503);
+  assert.equal(gate("/mcp","POST",{...env,PRIVATE_OWNER_PASSWORD:"short"})?.status,503);
+  assert.equal(await verifyPrivateOwnerPassword(env,"b".repeat(32)),true);
+  assert.equal(await verifyPrivateOwnerPassword(env,"a".repeat(32)),false);
+  assert.equal(await verifyPrivateOwnerPassword(env,undefined),false);
+  assert.equal(await verifyPrivateOwnerPassword({...env,PRIVATE_OWNER_PASSWORD:undefined},"b".repeat(32)),false);
 });

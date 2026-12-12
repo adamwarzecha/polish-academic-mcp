@@ -15,6 +15,7 @@ import {
   verifyPayload,
 } from "./crypto-util.js";
 import { safeNext } from "./safe-next.js";
+import { verifyPrivateOwnerPassword } from "./private-owner.js";
 
 export const SESSION_COOKIE = "pamcp_session";
 export const ANON_COOKIE = "pamcp_anon";
@@ -168,6 +169,13 @@ export async function handleAuthRoutes(
     } | null;
     const email = body?.email?.trim().toLowerCase() ?? "";
     const password = body?.password ?? "";
+    if (env.PRIVATE_OWNER_ID) {
+      const valid = await verifyPrivateOwnerPassword(env, password);
+      const owner = valid ? await getUserById(env, env.PRIVATE_OWNER_ID) : null;
+      if (!owner || owner.email !== email) return jsonResponse({ error: "Nieprawidłowy email lub hasło." }, { status: 401 });
+      const setCookie = await createSessionCookie(env, owner.id);
+      return jsonResponse({ user: publicUser(owner) }, { headers: { "set-cookie": setCookie } });
+    }
     const demo = reviewerDemoCredentials(env);
     let user = await getUserByEmail(env, email);
     if (!user && demo && email === demo.email && password === demo.password) {
