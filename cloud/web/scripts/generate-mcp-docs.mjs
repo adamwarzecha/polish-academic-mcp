@@ -343,7 +343,7 @@ const SOURCE_META = {
     protocol: "REST JSON",
     primarySearch: "youtube_search",
     primaryGet: "youtube_get_video",
-    notes: "Publiczne filmy, kanały i komentarze. Wymaga YOUTUBE_API_KEY. Paginacja; bez transkrypcji i bez pobierania wideo.",
+    notes: "Publiczne filmy, kanały, komentarze i metadane ścieżek napisów. Wymaga YOUTUBE_API_KEY. Paginacja; bez transkrypcji i bez pobierania wideo.",
   },
   nbp: {
     portalUrl: "https://api.nbp.pl",
