@@ -373,8 +373,8 @@ test("handshake MCP zgłasza wersję serwera 1.5.0", () => {
   assert.equal(client.getServerVersion()?.version, targetVersion);
 });
 
-test("tools/list zachowuje dokładnie 202 stabilne identyfikatorów", () => {
-  assert.deepEqual(tools.map(({ name }) => name).sort(), [...expectedToolNames]);
+test("tools/list zachowuje dokładnie 202 stabilne identyfikatory", () => {
+  assert.deepEqual(tools.map(({ name }) => name).sort(), [...expectedToolNames].sort());
 });
 
 // Strażnik przyrostu: dziś największy jest saos_search_judgments (28 filtrów, ok. 4,6 KB).
