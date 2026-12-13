@@ -41,8 +41,8 @@ const fields = {
   "search": "nextPageToken,prevPageToken,pageInfo,items(id,snippet(publishedAt,channelId,channelTitle,title,description,liveBroadcastContent))",
   "videos": "pageInfo,items(id,snippet(publishedAt,channelId,channelTitle,title,description,tags,categoryId,defaultLanguage,defaultAudioLanguage),contentDetails(duration,caption,definition),statistics(viewCount,likeCount,commentCount),status(privacyStatus,license))",
   "channels": "pageInfo,items(id,snippet(title,description,publishedAt,customUrl,country,defaultLanguage),statistics(viewCount,subscriberCount,hiddenSubscriberCount,videoCount))",
-  "commentThreads": "nextPageToken,prevPageToken,pageInfo,items(id,snippet(videoId,totalReplyCount,topLevelComment(id,snippet(videoId,textDisplay,textOriginal,publishedAt,updatedAt,likeCount))))",
-  "comments": "nextPageToken,prevPageToken,pageInfo,items(id,snippet(videoId,parentId,textDisplay,textOriginal,publishedAt,updatedAt,likeCount))"
+  "commentThreads": "nextPageToken,pageInfo,items(id,snippet(videoId,totalReplyCount,topLevelComment(id,snippet(videoId,textDisplay,textOriginal,publishedAt,updatedAt,likeCount))))",
+  "comments": "nextPageToken,pageInfo,items(id,snippet(videoId,parentId,textDisplay,textOriginal,publishedAt,updatedAt,likeCount))"
 } as const;
 const safeReasons = ["commentsDisabled","quotaExceeded","dailyLimitExceeded","rateLimitExceeded","forbidden","videoNotFound","channelNotFound","commentNotFound","processingFailure","invalidPageToken","invalidSearchFilter","keyInvalid","accessNotConfigured","API_KEY_INVALID","API_KEY_SERVICE_BLOCKED","SERVICE_DISABLED","RESOURCE_EXHAUSTED"];
 export type YoutubeEndpoint = keyof typeof endpointParams;
