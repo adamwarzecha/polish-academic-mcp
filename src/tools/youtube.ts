@@ -27,7 +27,8 @@ export function registerYoutubeTools(server: McpServer, env: { YOUTUBE_API_KEY?:
   }, async a => {
     if(a.published_after && a.published_before && Date.parse(a.published_after)>=Date.parse(a.published_before)) throw new InputError("YouTube: nieprawidłowy zakres dat.");
     const result = await get("search", {part:"snippet",q:a.query,type:a.type,maxResults:a.limit,pageToken:a.page_token,relevanceLanguage:a.language,publishedAfter:a.published_after,publishedBefore:a.published_before,order:a.order});
-    return {...result,items:result.items.map((item: {id?: {videoId?: string;channelId?: string};snippet?: unknown}) => {
+    return {...result,items:result.items.map((raw: unknown) => {
+      const item = (raw && typeof raw === "object" ? raw : {}) as {id?: {videoId?: string;channelId?: string};snippet?: unknown};
       const id=item.id?.videoId ?? item.id?.channelId;
       return {id,kind:item.id?.videoId?"video":"channel",url:id?(item.id?.videoId?"https://www.youtube.com/watch?v=":"https://www.youtube.com/channel/")+id:undefined,snippet:item.snippet};
     })};
