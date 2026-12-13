@@ -17,3 +17,6 @@ Candidate only. Production branch private-cloud and live Worker unchanged.
 
 ## Integrated candidate
 - Source/router/environment/contract wiring committed on pilot at eaca21921794e9863812777763c1e5fa826a49e5. Production unchanged. This refactor branch uses existing CI (push to refactor/**), not Cloudflare production deploy. Live API remains unverified.
+
+## Caption listing — 2026-12-13
+Add public read-only captions.list, not captions.download. Test archive IDs independently of videos.list caption flag. No OAuth scope or secrets change. CI before production; final live result pending.
