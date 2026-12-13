@@ -4,9 +4,11 @@
   "main": "src/private-index.ts",
   "compatibility_date": "2025-03-01",
   "compatibility_flags": ["nodejs_compat"],
-  // Keep the worker unreachable until migrations, owner and secret are verified.
-  "workers_dev": false,
+  // Accepted private deployment: preserve the existing authenticated workers.dev endpoint.
+  "workers_dev": true,
   "preview_urls": false,
+  "keep_vars": true,
+  "secrets": {"required": ["SESSION_SECRET", "PRIVATE_OWNER_PASSWORD", "YOUTUBE_API_KEY"]},
   "assets": {
     "directory": "./web/dist",
     "binding": "ASSETS",
