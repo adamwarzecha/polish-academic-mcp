@@ -203,6 +203,7 @@ const expectedToolNames = [
   "youtube_comment_threads",
   "youtube_get_channel",
   "youtube_get_video",
+  "youtube_list_captions",
   "youtube_search",
   "wolnelektury_filter_books",
   "wolnelektury_get_book",
@@ -373,7 +374,7 @@ test("handshake MCP zgłasza wersję serwera 1.5.0", () => {
   assert.equal(client.getServerVersion()?.version, targetVersion);
 });
 
-test("tools/list zachowuje dokładnie 202 stabilne identyfikatory", () => {
+test("tools/list zachowuje dokładnie 203 stabilne identyfikatory", () => {
   assert.deepEqual(tools.map(({ name }) => name).sort(), [...expectedToolNames].sort());
 });
 
