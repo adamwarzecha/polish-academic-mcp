@@ -34,3 +34,23 @@ test("YouTube: explicit replies with parent ID and opaque pagination token",asyn
  };
  await youtubePage(key,"comments",{part:"snippet",parentId:"parent",pageToken:"next",textFormat:"plainText"},fetcher);
 });
+
+test("YouTube: public caption listing independent of caption flag; no download or secret in URL", async () => {
+  const fetcher: typeof fetch = async (input, init) => {
+    const u = new URL(String(input));
+    assert.equal(u.pathname, "/youtube/v3/captions");
+    assert.equal(u.searchParams.get("part"), "snippet");
+    assert.equal(u.searchParams.get("videoId"), "abcdefghijk");
+    assert.match(u.searchParams.get("fields") ?? "", /trackKind/);
+    assert.equal(u.searchParams.has("key"), false);
+    assert.equal(new Headers(init?.headers).get("x-goog-api-key"), key);
+    assert.equal(init?.method, "GET");
+    return response({ items: [{ id: "track-fixture", snippet: { language: "pl", trackKind: "ASR" } }] });
+  };
+  const page = await youtubePage(key, "captions", {part:"snippet",videoId:"abcdefghijk"}, fetcher);
+  assert.equal(page.items.length, 1);
+  const empty: typeof fetch = async () => response({items:[]});
+  assert.equal((await youtubePage(key,"captions",{part:"snippet",videoId:"abcdefghijk"},empty)).items.length,0);
+  const denied: typeof fetch = async () => response({error:{errors:[{reason:"forbidden"}]}},403);
+  await assert.rejects(youtubePage(key,"captions",{part:"snippet",videoId:"abcdefghijk"},denied),/HTTP 403 forbidden/);
+});
