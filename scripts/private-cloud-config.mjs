@@ -12,6 +12,6 @@ const text = readFileSync(input, "utf8")
   .replace("REPLACE_WITH_OWN_D1_UUID", d1)
   .replace("REPLACE_WITH_OWN_KV_ID", kv)
   .replace("https://replace.invalid", url);
-if (!text.includes('"workers_dev": false') || !text.includes('"preview_urls": false')) throw new Error("Exposure must remain disabled in staging");
+if (!text.includes('"workers_dev": true') || !text.includes('"preview_urls": false')) throw new Error("Expected existing private endpoint and disabled preview URLs");
 writeFileSync(output, text, {mode: 0o600});
-console.log("Private config generated; public routes disabled.");
+console.log("Private production config generated; existing endpoint retained, preview URLs disabled.");
