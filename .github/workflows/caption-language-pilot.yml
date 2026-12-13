@@ -13,4 +13,14 @@ jobs:
         with:
           persist-credentials: false
       - run: node --test pilots/youtube-caption-language/worker.test.mjs
-      - run: node pilots/youtube-caption-language/cloud-probe.mjs
+      - name: Diagnose public watch HTML (metadata only)
+        run: |
+          node --input-type=module -e '
+          for (const id of ["qOUfdn-D-ig","jNQXAC9IVRw"]) {
+            try {
+              const r=await fetch("https://pamcp-caption-language-pilot.adamwarzecha.workers.dev/diagnose-html?id="+id,{redirect:"error",signal:AbortSignal.timeout(25000)});
+              const data=await r.json();
+              console.log("HTML_DIAG "+JSON.stringify(data));
+              if([401,403,429].includes(data.http)||data.reasonCategory==="LOGIN_OR_BOT_CHECK"||data.markers?.captchaForm)break;
+            }catch(e){console.log("HTML_DIAG "+JSON.stringify({id,error:e.name}));break;}
+          }'
