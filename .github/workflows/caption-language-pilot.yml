@@ -13,3 +13,4 @@ jobs:
         with:
           persist-credentials: false
       - run: node --test pilots/youtube-caption-language/worker.test.mjs
+      - run: node pilots/youtube-caption-language/cloud-probe.mjs
