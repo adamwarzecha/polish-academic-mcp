@@ -3,7 +3,7 @@
   "name": "pamcp-private",
   "main": "src/private-index.ts",
   "compatibility_date": "2025-03-01",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],
   // Accepted private deployment: preserve the existing authenticated workers.dev endpoint.
   "workers_dev": true,
   "preview_urls": false,
