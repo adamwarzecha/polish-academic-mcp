@@ -32,10 +32,12 @@ export function diagnose(html,id){
 export default {async fetch(request){
   const u=new URL(request.url);const id=u.searchParams.get("id");
   if(request.method!=="GET"||u.pathname!=="/diagnose-html"||!ids.has(id))return new Response("Not found",{status:404});
+  let stage="fetch";
   try{
-    const r=await fetch("https://www.youtube.com/watch?v="+id,{method:"GET",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(12000)});
+    const r=await fetch("https://www.youtube.com/watch?v="+id,{method:"GET",redirect:"manual",cache:"no-store",signal:AbortSignal.timeout(12000)});
     const result={id,http:r.status,contentType:r.headers.get("content-type")};
-    if(r.ok)Object.assign(result,diagnose(await r.text(),id));
+    if(r.status>=300&&r.status<400){const location=r.headers.get("location");if(location){const target=new URL(location,"https://www.youtube.com");result.redirectHost=target.hostname;result.redirectCategory=/consent|signin|login|sorry|captcha/i.test(target.hostname+target.pathname)?"CONSENT_OR_ACCESS_CHECK":"OTHER";}}
+    if(r.ok){stage="read_html";const html=await r.text();stage="parse_html";Object.assign(result,diagnose(html,id));}
     return Response.json(result,{headers:{"Cache-Control":"no-store"}});
-  }catch(e){return Response.json({id,error:e.name},{headers:{"Cache-Control":"no-store"}});}
+  }catch(e){return Response.json({id,stage,error:e.name},{headers:{"Cache-Control":"no-store"}});}
 }};
