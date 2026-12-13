@@ -60,8 +60,9 @@ export async function youtubePage(apiKey: string | undefined, endpoint: YoutubeE
   let response: Response;
   try { response=await fetcher(url,{method:"GET",headers:{"X-Goog-Api-Key":apiKey.trim(),Accept:"application/json"},redirect:"error",cache:"no-store",signal:AbortSignal.timeout(12000)}); }
   catch { throw new Error("YouTube: błąd transportu (bez ponowienia)."); }
-  let body;
-  try { body=await response.json(); }
+  type YoutubeResponse = { error?: {errors?: Array<{reason?: unknown}>; status?: unknown}; items?: unknown[]; nextPageToken?: unknown; prevPageToken?: unknown; pageInfo?: unknown };
+  let body: YoutubeResponse | null;
+  try { body=await response.json() as YoutubeResponse | null; }
   catch { throw new Error("YouTube: odpowiedź nie jest JSON (HTTP "+response.status+")."); }
   if(!response.ok){
     const reason=body?.error?.errors?.[0]?.reason ?? body?.error?.status;
