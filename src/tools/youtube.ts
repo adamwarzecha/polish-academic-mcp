@@ -1,4 +1,4 @@
-/** Candidate registration; not wired into the production catalogue before live acceptance. */
+/** Public YouTube metadata, discussion and caption-track catalogue. */
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { readTool, InputError } from "./shared.js";
@@ -35,6 +35,7 @@ export function registerYoutubeTools(server: McpServer, env: { YOUTUBE_API_KEY?:
   });
   readTool(server,"youtube_get_video","Publiczne metadane filmu, bez transkrypcji i bez pobierania wideo.",{id:videoId},a=>get("videos",{part:"snippet,contentDetails,statistics,status",id:a.id}));
   readTool(server,"youtube_get_channel","Publiczne metadane kanału.",{id:channelId},a=>get("channels",{part:"snippet,statistics",id:a.id}));
+  readTool(server,"youtube_list_captions","Lista dostępnych publicznych ścieżek napisów: język, typ i identyfikator; bez treści napisów. Pusta lista oznacza brak ścieżek zwróconych przez API, nie dowód braku napisów.",{id:videoId},a=>get("captions",{part:"snippet",videoId:a.id}));
   readTool(server,"youtube_comment_threads","Jedna strona publicznych komentarzy głównych filmu i liczba odpowiedzi; pełniejsze odpowiedzi pobierz osobno. Bez profili autorów.",{
     id:videoId,limit:pageSize,page_token:token,order:z.enum(["time","relevance"]).default("time").describe("Kolejność komentarzy: czas publikacji lub trafność.")
   },a=>get("commentThreads",{part:"snippet",videoId:a.id,maxResults:a.limit,pageToken:a.page_token,textFormat:"plainText",order:a.order}));
