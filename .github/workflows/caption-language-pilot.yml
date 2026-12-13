@@ -19,7 +19,8 @@ jobs:
           for (const id of ["qOUfdn-D-ig","jNQXAC9IVRw"]) {
             try {
               const r=await fetch("https://pamcp-caption-language-pilot.adamwarzecha.workers.dev/diagnose-html?id="+id,{redirect:"error",signal:AbortSignal.timeout(25000)});
-              const data=await r.json();
+              const body=await r.text();
+              let data;try{data=JSON.parse(body)}catch{console.log("HTML_DIAG "+JSON.stringify({id,probeHttp:r.status,probeContentType:r.headers.get("content-type"),probeBodyLength:body.length,nonJson:true}));break;}
               console.log("HTML_DIAG "+JSON.stringify(data));
               if([401,403,429].includes(data.http)||data.reasonCategory==="LOGIN_OR_BOT_CHECK"||data.markers?.captchaForm)break;
             }catch(e){console.log("HTML_DIAG "+JSON.stringify({id,error:e.name}));break;}
