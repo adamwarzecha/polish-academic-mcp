@@ -1,5 +1,6 @@
 /** Minimal schema-valid arguments used by the live smoke runner. */
 export const LIVE_SAMPLE_ARGS: Record<string, Record<string, unknown>> = {
+  youtube_list_captions: { id: "jNQXAC9IVRw" },
   youtube_search: { query: "NASA", limit: 2 },
   youtube_get_video: { id: "21X5lGlDOfg" }, // sample candidate; verify at live run
   youtube_get_channel: { id: "UCLA_DiR1FfKNvjuUpBHmylQ" }, // sample candidate; verify at live run
