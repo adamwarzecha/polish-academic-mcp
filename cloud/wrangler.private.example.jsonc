@@ -8,7 +8,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "keep_vars": true,
-  "secrets": {"required": ["SESSION_SECRET", "PRIVATE_OWNER_PASSWORD", "YOUTUBE_API_KEY"]},
+  "secrets": {"required": ["SESSION_SECRET", "PRIVATE_OWNER_PASSWORD", "YOUTUBE_API_KEY", "FREENEWS_API_KEY"]},
   "assets": {
     "directory": "./web/dist",
     "binding": "ASSETS",

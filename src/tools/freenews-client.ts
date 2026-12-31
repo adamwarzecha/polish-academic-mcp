@@ -13,7 +13,12 @@ function object(value: unknown): JsonObject {
 function asArticle(value: unknown, includeText: boolean) {
   const article = object(value);
   if (typeof article.url !== "string" || !/^https?:\/\//i.test(article.url)) throw new Error("Free News API: brak adresu artykułu.");
-  const { text, ...meta } = article;
+  const { text } = article;
+  // Do not surface arbitrary provider-supplied extras (including ads and tool suggestions).
+  const meta: JsonObject = {};
+  for (const field of ["id","url","title","description","published_at","date_source","crawled_at","host","sitename","country","country_source","lang","tld","author","categories","source_topics","quality","image","score"]) {
+    if (Object.hasOwn(article,field)) meta[field] = article[field];
+  }
   return {
     ...meta,
     get_record: "freenews:" + article.url,
@@ -50,10 +55,15 @@ export async function freeNewsRequest(key: string | undefined, endpoint: Endpoin
     note: "Wynik z indeksu dostawcy, nie odczyt strony wydawcy. Kompletność i prawa do tekstu wymagają weryfikacji.",
   };
   if (endpoint === "article") {
+    if (body.url !== params.url) throw new Error("Free News API: zwrócono inny adres artykułu.");
     return { ...provenance, article: asArticle(body, true) };
   }
   if (!Array.isArray(body.results)) throw new Error("Free News API: brak listy wyników.");
-  const { results, ...meta } = body;
+  const { results } = body;
+  const meta: JsonObject = {};
+  for (const field of ["total","total_is_lower_bound","took_ms"]) {
+    if (typeof body[field] === "number" || typeof body[field] === "boolean") meta[field] = body[field];
+  }
   const offset = Number(params.offset ?? 0);
   const size = Number(params.size ?? 10);
   return {

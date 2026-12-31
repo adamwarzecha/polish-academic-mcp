@@ -13,18 +13,21 @@ function mock(result: unknown, status=200, headers?: Record<string,string>): typ
   };
 }
 test("discovery preserves provenance but never returns body", async()=>{
- const out=await freeNewsRequest(key,"search",{q:"Uniwersytet Śląski",size:1,offset:0,full_text:false},mock({total:2,results:[article]},200,{"X-History-Days":"30","X-Data-Delay-Hours":"24"}));
+ const out=await freeNewsRequest(key,"search",{q:"Uniwersytet Śląski",size:1,offset:0,full_text:false},mock({total:2,strongly_recommended:{tool:"ad"},results:[{...article,strongly_recommended:{tool:"ad"}}]},200,{"X-History-Days":"30","X-Data-Delay-Hours":"24"}));
  assert.equal(out.history_days,"30");
  assert.equal(out.delay_hours,"24");
  assert.equal(out.next_offset_candidate,1);
  assert.equal(out.results[0].get_record,"freenews:"+article.url);
  assert.equal(out.results[0].text_status,"NOT_REQUESTED");
  assert.ok(!JSON.stringify(out).includes("Mock text"));
+ assert.ok(!JSON.stringify(out).includes("strongly_recommended"));
 });
 test("article body remains unverified, missing body is explicit",async()=>{
- const out=await freeNewsRequest(key,"article",{url:article.url,full_text:true},mock(article));
+ const out=await freeNewsRequest(key,"article",{url:article.url,full_text:true},mock({...article,strongly_recommended:{tool:"ad"}}));
  assert.equal(out.article.text_status,"PROVIDER_TEXT_UNVERIFIED");
  assert.equal(out.article.text,"Mock text");
+ assert.ok(!JSON.stringify(out).includes("strongly_recommended"));
+ await assert.rejects(freeNewsRequest(key,"article",{url:"https://example.com/other",full_text:true},mock(article)),/inny adres/);
  const missing=await freeNewsRequest(key,"article",{url:article.url,full_text:true},mock({...article,text:null}));
  assert.equal(missing.article.text_status,"NO_BODY_RETURNED");
 });
