@@ -33,6 +33,17 @@ export interface Scenario {
 
 export const SCENARIOS: Scenario[] = [
   {
+    id: "mediacloud-historical-discovery",
+    source: "mediacloud",
+    question: "Znajdź kolekcje i źródła prasowe, sprawdź liczbę i metadane publikacji historycznych.",
+    steps: [
+      { tool: "mediacloud_collections", args: { query: "Poland", limit: 5 } },
+      { tool: "mediacloud_sources", args: { query: "pap.pl", limit: 3 } },
+      { tool: "mediacloud_count", args: { query: "university", from: "2026-06-10", to: "2026-06-16", collection_ids: [34412234] } },
+      { tool: "mediacloud_search", args: { query: "university", from: "2026-06-10", to: "2026-06-16", collection_ids: [34412234], limit: 3 } },
+    ],
+  },
+  {
     id: "freenews-polish-news",
     source: "freenews",
     question: "Odkryj aktualne polskie wiadomości i pobierz wersję indeksowaną jednego wyniku.",

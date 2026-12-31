@@ -2,6 +2,7 @@ import type { CacheStore } from "./cache.js";
 
 export interface Env {
   CACHE_KV: CacheStore;
+  MEDIACLOUD_API_KEY?: string;
   FREENEWS_API_KEY?: string;
   YOUTUBE_API_KEY?: string;
 

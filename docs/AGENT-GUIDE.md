@@ -123,6 +123,7 @@ Jeśli sam jesteś klientem MCP z dostępem do tego serwera (np. Claude Code po 
 | `nbp_`, `gios_`, `eurostat_` | kursy NBP, jakość powietrza GIOŚ, Eurostat | dane |
 | `vat_` | wykaz podatników VAT (tylko serwer lokalny) | prawo |
 | `re3data_` | rejestr repozytoriów danych | nauka |
+| `mediacloud_` | Historyczny indeks prasowy, kolekcje, źródła i liczebności (wymaga `MEDIACLOUD_API_KEY`; bez pełnego tekstu) | media |
 | `freenews_` | Wyszukiwanie metadanych i odczyt indeksowanej treści po URL (wymaga `FREENEWS_API_KEY`) | media |
 | `youtube_` | Publiczne filmy, kanały, komentarze i metadane ścieżek napisów (wymaga `YOUTUBE_API_KEY`) | media |
 | `europeana_` | Europeana (wymaga `EUROPEANA_API_KEY`) | kultura |

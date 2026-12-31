@@ -101,6 +101,7 @@ import {
 } from "./tools/warszawa-lublin-ap.js";
 import { registerAgadTools, registerPostdiplomaTools } from "./tools/agad-postdiploma.js";
 import { registerKrakowMsipTools, registerKrakowOdTools, registerKrakowStrategiaTools } from "./tools/krakow.js";
+import { registerMediaCloudTools } from "./tools/mediacloud.js";
 import { registerFreeNewsTools } from "./tools/freenews.js";
 import { registerYoutubeTools } from "./tools/youtube.js";
 import { registerNbpTools } from "./tools/nbp.js";
@@ -135,6 +136,7 @@ type RegisterFn = (server: McpServer, env: Env) => void;
 
 // Record over SourceId: adding a source to src/sources.ts without mapping it here fails to compile.
 const REGISTER: Record<SourceId, RegisterFn> = {
+  mediacloud: registerMediaCloudTools,
   freenews: registerFreeNewsTools,
   youtube: registerYoutubeTools,
   bn: registerBibliotekaTools,
@@ -256,6 +258,7 @@ export interface ServerOptions {
 }
 
 const KEY_SOURCES: Partial<Record<SourceId, string>> = {
+  mediacloud: "MEDIACLOUD_API_KEY",
   freenews: "FREENEWS_API_KEY",
   youtube: "YOUTUBE_API_KEY",
   europeana: "EUROPEANA_API_KEY",
@@ -267,6 +270,7 @@ const KEY_SOURCES: Partial<Record<SourceId, string>> = {
 /** Źródła, które bez klucza w środowisku nie mogą działać. */
 export function missingCredentialSources(env: Env): Set<SourceId> {
   const missing = new Set<SourceId>();
+  if (!env.MEDIACLOUD_API_KEY?.trim()) missing.add("mediacloud");
   if (!env.FREENEWS_API_KEY?.trim()) missing.add("freenews");
   if (!env.YOUTUBE_API_KEY?.trim()) missing.add("youtube");
   if (!(env.PBN_APP_ID && env.PBN_APP_TOKEN)) missing.add("pbn");

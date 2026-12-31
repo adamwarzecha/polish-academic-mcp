@@ -337,6 +337,14 @@ const SOURCE_META = {
     primaryGet: null,
     notes: "Aktualny wykaz organizacji pożytku publicznego uprawnionych do otrzymania 1,5% podatku. Numer KRS z wyniku można wykorzystać w krs_get_organization.",
   },
+  mediacloud: {
+    portalUrl: "https://search.mediacloud.org/",
+    apiUrl: "https://search.mediacloud.org/api/",
+    protocol: "REST JSON",
+    primarySearch: "mediacloud_search",
+    primaryGet: null,
+    notes: "Historyczne discovery i statystyki indeksu. Wymaga MEDIACLOUD_API_KEY, konkretnych źródeł lub kolekcji i dat. Nie udostępnia pełnego tekstu.",
+  },
   freenews: {
     portalUrl: "https://freenewsapi.ai/",
     apiUrl: "https://freenewsapi.ai/v1/",

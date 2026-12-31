@@ -1,5 +1,9 @@
 /** Minimal schema-valid arguments used by the live smoke runner. */
 export const LIVE_SAMPLE_ARGS: Record<string, Record<string, unknown>> = {
+  mediacloud_collections: { query: "Poland", limit: 3 },
+  mediacloud_sources: { query: "pap.pl", limit: 3 },
+  mediacloud_search: { query: "university", from: "2026-06-10", to: "2026-06-16", collection_ids: [34412234], limit: 2 },
+  mediacloud_count: { query: "university", from: "2026-06-10", to: "2026-06-16", collection_ids: [34412234] },
   freenews_search: { query: "Uniwersytet Śląski", country: "PL", lang: "pl", limit: 2 },
   freenews_get_article: { id: "https://example.com/REPLACE_WITH_RESULT_URL" },
   youtube_list_captions: { id: "jNQXAC9IVRw" },

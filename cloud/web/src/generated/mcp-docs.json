@@ -1,10 +1,10 @@
 {
   "version": "1.5.0",
   "stats": {
-    "sourcesCount": 97,
+    "sourcesCount": 98,
     "groupsCount": 6,
     "routerToolsCount": 3,
-    "granularToolsCount": 205,
+    "granularToolsCount": 209,
     "clientsCount": 22,
     "autoClientsCount": 13,
     "manualClientsCount": 9
@@ -12,7 +12,7 @@
   "groups": [
     {
       "id": "media",
-      "label": "publiczne źródła medialne — YouTube i indeks prasowy Free News API"
+      "label": "publiczne źródła medialne — YouTube, Free News API i archiwalny indeks Media Cloud"
     },
     {
       "id": "nauka",
@@ -255,6 +255,25 @@
     }
   ],
   "sources": [
+    {
+      "id": "mediacloud",
+      "group": "media",
+      "name": "Media Cloud: historyczny indeks prasy (wymaga klucza)",
+      "requiresAuth": true,
+      "localOnly": false,
+      "portalUrl": "https://search.mediacloud.org/",
+      "apiUrl": "https://search.mediacloud.org/api/",
+      "protocol": "REST JSON",
+      "notes": "Historyczne discovery i statystyki indeksu. Wymaga MEDIACLOUD_API_KEY, konkretnych źródeł lub kolekcji i dat. Nie udostępnia pełnego tekstu.",
+      "primarySearch": "mediacloud_search",
+      "primaryGet": null,
+      "operations": [
+        "mediacloud_collections",
+        "mediacloud_sources",
+        "mediacloud_search",
+        "mediacloud_count"
+      ]
+    },
     {
       "id": "freenews",
       "group": "media",
@@ -1917,6 +1936,193 @@
     }
   ],
   "granularTools": [
+    {
+      "name": "mediacloud_collections",
+      "title": "Media Cloud: collections",
+      "sourceId": "mediacloud",
+      "sourceName": "Media Cloud — historyczny indeks prasy (wymaga klucza)",
+      "group": "media",
+      "description": "Znajdź w Media Cloud kolekcje prasy, np. Poland, i identyfikatory do wyszukiwania historycznego.",
+      "annotations": {
+        "title": "Media Cloud: collections",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Nazwa wyszukiwanej kolekcji lub źródła, np. Poland albo PAP."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 10,
+          "description": "Liczba rekordów katalogowych na stronie."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "default": 0,
+          "description": "Przesunięcie następnej strony katalogu."
+        }
+      ]
+    },
+    {
+      "name": "mediacloud_sources",
+      "title": "Media Cloud: sources",
+      "sourceId": "mediacloud",
+      "sourceName": "Media Cloud — historyczny indeks prasy (wymaga klucza)",
+      "group": "media",
+      "description": "Znajdź wydawców w katalogu Media Cloud według nazwy, opcjonalnie w konkretnej kolekcji.",
+      "annotations": {
+        "title": "Media Cloud: sources",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Nazwa wyszukiwanej kolekcji lub źródła, np. Poland albo PAP."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 10,
+          "description": "Liczba rekordów katalogowych na stronie."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "default": 0,
+          "description": "Przesunięcie następnej strony katalogu."
+        },
+        {
+          "name": "collection_id",
+          "type": "integer",
+          "required": false,
+          "description": "Identyfikator kolekcji z katalogu."
+        }
+      ]
+    },
+    {
+      "name": "mediacloud_search",
+      "title": "Media Cloud: Wyszukiwanie w polskich bazach",
+      "sourceId": "mediacloud",
+      "sourceName": "Media Cloud — historyczny indeks prasy (wymaga klucza)",
+      "group": "media",
+      "description": "Wyszukaj historyczne publikacje prasowe w wybranych zbiorach i datach. Zwraca tytuły, adresy i metadane; nie udostępnia pełnych tekstów. Kontynuuj kursorem przy identycznym zapytaniu.",
+      "annotations": {
+        "title": "Media Cloud: Wyszukiwanie w polskich bazach",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Dokładne zapytanie Media Cloud, obsługuje m.in. frazy w cudzysłowie oraz AND, OR, NOT."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": true,
+          "description": "Data początkowa wyszukiwania w formacie RRRR-MM-DD."
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "description": "Data końcowa wyszukiwania w formacie RRRR-MM-DD."
+        },
+        {
+          "name": "collection_ids",
+          "type": "integer[]",
+          "required": false,
+          "description": "Identyfikatory kolekcji z mediacloud_collections."
+        },
+        {
+          "name": "source_ids",
+          "type": "integer[]",
+          "required": false,
+          "description": "Identyfikatory źródeł z mediacloud_sources."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 10,
+          "description": "Liczba artykułów na jednej stronie."
+        },
+        {
+          "name": "pagination_token",
+          "type": "string",
+          "required": false,
+          "description": "Kursor zwrócony przez poprzednie zapytanie, zachowaj parametry."
+        }
+      ]
+    },
+    {
+      "name": "mediacloud_count",
+      "title": "Media Cloud: count",
+      "sourceId": "mediacloud",
+      "sourceName": "Media Cloud — historyczny indeks prasy (wymaga klucza)",
+      "group": "media",
+      "description": "Policz rekordy spełniające zapytanie i wszystkie rekordy wybranego zbioru w danym okresie. Wynik dotyczy indeksu Media Cloud, nie kompletnej populacji prasy.",
+      "annotations": {
+        "title": "Media Cloud: count",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Dokładne zapytanie Media Cloud, obsługuje m.in. frazy w cudzysłowie oraz AND, OR, NOT."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": true,
+          "description": "Data początkowa wyszukiwania w formacie RRRR-MM-DD."
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "description": "Data końcowa wyszukiwania w formacie RRRR-MM-DD."
+        },
+        {
+          "name": "collection_ids",
+          "type": "integer[]",
+          "required": false,
+          "description": "Identyfikatory kolekcji z mediacloud_collections."
+        },
+        {
+          "name": "source_ids",
+          "type": "integer[]",
+          "required": false,
+          "description": "Identyfikatory źródeł z mediacloud_sources."
+        }
+      ]
+    },
     {
       "name": "freenews_search",
       "title": "Free News API: Wyszukiwanie w polskich bazach",

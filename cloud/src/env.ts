@@ -49,6 +49,7 @@ export interface CloudEnv {
   PBN_USER_TOKEN?: string;
   CORE_API_KEY?: string;
   EUROPEANA_API_KEY?: string;
+  MEDIACLOUD_API_KEY?: string;
   FREENEWS_API_KEY?: string;
   YOUTUBE_API_KEY?: string;
 }
@@ -171,6 +172,7 @@ export function toCoreEnv(env: CloudEnv): CoreEnv {
     PBN_USER_TOKEN: env.PBN_USER_TOKEN,
     CORE_API_KEY: env.CORE_API_KEY,
     EUROPEANA_API_KEY: env.EUROPEANA_API_KEY,
+    MEDIACLOUD_API_KEY: env.MEDIACLOUD_API_KEY,
     FREENEWS_API_KEY: env.FREENEWS_API_KEY,
     YOUTUBE_API_KEY: env.YOUTUBE_API_KEY,
     waitUntil: env.waitUntil,
