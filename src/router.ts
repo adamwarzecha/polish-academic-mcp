@@ -64,6 +64,7 @@ export interface CapturedTool {
 }
 
 export const PRIMARY_SEARCH_TOOL_BY_SOURCE: Partial<Record<SourceId, string | null>> = {
+  freenews: "freenews_search",
   youtube: "youtube_search",
   // null marks sources with no keyword search. Native operations remain available explicitly.
   karta: null,
@@ -164,6 +165,7 @@ export const PRIMARY_SEARCH_TOOL_BY_SOURCE: Partial<Record<SourceId, string | nu
 };
 
 export const PRIMARY_GET_TOOL_BY_SOURCE: Partial<Record<SourceId, string | null>> = {
+  freenews: "freenews_get_article",
   youtube: "youtube_get_video",
   niw_opp: null,
   nbp: "nbp_get_rates",

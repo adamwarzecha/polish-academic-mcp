@@ -33,6 +33,15 @@ export interface Scenario {
 
 export const SCENARIOS: Scenario[] = [
   {
+    id: "freenews-polish-news",
+    source: "freenews",
+    question: "Odkryj aktualne polskie wiadomości i pobierz wersję indeksowaną jednego wyniku.",
+    steps: [
+      { tool: "freenews_search", args: { query: "uniwersytet", country: "PL", lang: "pl", limit: 2 }, capture: { articleUrl: '"url"\\s*:\\s*"([^"]+)"' } },
+      { tool: "freenews_get_article", args: { id: "$articleUrl" } },
+    ],
+  },
+  {
     id: "youtube-public-video",
     source: "youtube",
     question: "Publiczne materiały NASA: wyszukanie, metadane, komentarze i odpowiedzi, jeżeli dostępne.",

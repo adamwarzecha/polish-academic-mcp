@@ -1,15 +1,19 @@
 {
   "version": "1.5.0",
   "stats": {
-    "sourcesCount": 95,
-    "groupsCount": 5,
+    "sourcesCount": 97,
+    "groupsCount": 6,
     "routerToolsCount": 3,
-    "granularToolsCount": 197,
+    "granularToolsCount": 205,
     "clientsCount": 22,
     "autoClientsCount": 13,
     "manualClientsCount": 9
   },
   "groups": [
+    {
+      "id": "media",
+      "label": "publiczne źródła medialne — YouTube i indeks prasowy Free News API"
+    },
     {
       "id": "nauka",
       "label": "publikacje, katalog Biblioteki Narodowej, repozytoria uczelni, dane badawcze, profile naukowców, rejestr repozytoriów danych (re3data), katalogi bibliotek (KVK), korpusy językowe (CLARIN-PL), graf wiedzy WikiHum"
@@ -53,9 +57,10 @@
             "dane",
             "prawo",
             "normy",
-            "kultura"
+            "kultura",
+            "media"
           ],
-          "description": "Kategoria tematyczna źródeł do wyświetlenia: nauka, dane, prawo, normy lub kultura."
+          "description": "Kategoria tematyczna źródeł do wyświetlenia: nauka, dane, prawo, normy, kultura lub media."
         },
         {
           "name": "source",
@@ -99,9 +104,10 @@
             "dane",
             "prawo",
             "normy",
-            "kultura"
+            "kultura",
+            "media"
           ],
-          "description": "Kategoria tematyczna baz do równoległego przeszukania: nauka, dane, prawo, normy lub kultura."
+          "description": "Kategoria tematyczna baz do równoległego przeszukania: nauka, dane, prawo, normy, kultura lub media."
         },
         {
           "name": "sources",
@@ -249,6 +255,44 @@
     }
   ],
   "sources": [
+    {
+      "id": "freenews",
+      "group": "media",
+      "name": "Free News API: indeks prasowy (wymaga klucza)",
+      "requiresAuth": true,
+      "localOnly": false,
+      "portalUrl": "https://freenewsapi.ai/",
+      "apiUrl": "https://freenewsapi.ai/v1/",
+      "protocol": "REST JSON",
+      "notes": "Indeks newsów; wymaga FREENEWS_API_KEY. Darmowy plan: opóźnienie 24 h i historia 30 dni. Metadane discovery, treść w indeksie tylko kiedy dostępna, konieczna niezależna weryfikacja.",
+      "primarySearch": "freenews_search",
+      "primaryGet": "freenews_get_article",
+      "operations": [
+        "freenews_search",
+        "freenews_get_article"
+      ]
+    },
+    {
+      "id": "youtube",
+      "group": "media",
+      "name": "YouTube Data API (wymaga klucza)",
+      "requiresAuth": true,
+      "localOnly": false,
+      "portalUrl": "https://www.youtube.com/",
+      "apiUrl": "https://youtube.googleapis.com/youtube/v3",
+      "protocol": "REST JSON",
+      "notes": "Publiczne filmy, kanały, komentarze i metadane ścieżek napisów. Wymaga YOUTUBE_API_KEY. Paginacja; bez transkrypcji i bez pobierania wideo.",
+      "primarySearch": "youtube_search",
+      "primaryGet": "youtube_get_video",
+      "operations": [
+        "youtube_search",
+        "youtube_get_video",
+        "youtube_get_channel",
+        "youtube_list_captions",
+        "youtube_comment_threads",
+        "youtube_comment_replies"
+      ]
+    },
     {
       "id": "bn",
       "group": "nauka",
@@ -1873,6 +1917,354 @@
     }
   ],
   "granularTools": [
+    {
+      "name": "freenews_search",
+      "title": "Free News API: Wyszukiwanie w polskich bazach",
+      "sourceId": "freenews",
+      "sourceName": "Free News API — indeks prasowy (wymaga klucza)",
+      "group": "media",
+      "description": "Wyszukaj w indeksie artykułów prasowych Free News API. Zwraca metadane i adresy, bez treści. Okno darmowego planu obejmuje 30 dni z dobowym opóźnieniem; brak wyników nie dowodzi braku publikacji. Paginacja po przesunięciu.",
+      "annotations": {
+        "title": "Free News API: Wyszukiwanie w polskich bazach",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Fraza wyszukiwania, wszystkie słowa wymagane."
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "required": false,
+          "description": "Kraje wydawców, oddzielone przecinkiem (np. PL)."
+        },
+        {
+          "name": "lang",
+          "type": "string",
+          "required": false,
+          "description": "Języki artykułów (np. pl)."
+        },
+        {
+          "name": "host",
+          "type": "string",
+          "required": false,
+          "description": "Dokładne domeny wydawców oddzielone przecinkami."
+        },
+        {
+          "name": "from",
+          "type": "string | string",
+          "required": false,
+          "description": "Początek przedziału w UTC (włącznie)."
+        },
+        {
+          "name": "to",
+          "type": "string | string",
+          "required": false,
+          "description": "Koniec przedziału w UTC (wyłącznie)."
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "default": "date_asc",
+          "enum": [
+            "date",
+            "date_asc",
+            "crawled",
+            "crawled_asc",
+            "relevance"
+          ],
+          "description": "Kolejność wyników (data, czas pozyskania lub trafność)."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 10,
+          "description": "Liczba rekordów w jednej odpowiedzi (1–50)."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "default": 0,
+          "description": "Przesunięcie wyników do następnej strony."
+        },
+        {
+          "name": "include_rewriters",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Uwzględnij także przedruki i agregatory dostępne u dostawcy."
+        },
+        {
+          "name": "has_text",
+          "type": "boolean",
+          "required": false,
+          "description": "Opcjonalny filtr dostępności tekstu w indeksie."
+        }
+      ]
+    },
+    {
+      "name": "freenews_get_article",
+      "title": "Free News API: Pobranie artykułu",
+      "sourceId": "freenews",
+      "sourceName": "Free News API — indeks prasowy (wymaga klucza)",
+      "group": "media",
+      "description": "Pobierz zapisaną w indeksie wersję jednego artykułu po dokładnym URL z wyniku. Nie gwarantuje obecności ani kompletności tekstu; nie odczytuje aktualnej strony wydawcy.",
+      "annotations": {
+        "title": "Free News API: Pobranie artykułu",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Dokładny adres URL artykułu z wyniku wyszukiwania; nie zmieniaj adresu."
+        }
+      ]
+    },
+    {
+      "name": "youtube_search",
+      "title": "YouTube Data API: Wyszukiwanie w polskich bazach",
+      "sourceId": "youtube",
+      "sourceName": "YouTube Data API (wymaga klucza)",
+      "group": "media",
+      "description": "Wyszukaj publiczne filmy lub kanały. Jedna strona wyników; relevanceLanguage to preferencja, nie ścisły filtr języka. Zwracane daty publikacji i identyfikatory źródłowe.",
+      "annotations": {
+        "title": "YouTube Data API: Wyszukiwanie w polskich bazach",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Fraza wyszukiwania; zachowuje składnię i słowa zapytania."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "default": "video",
+          "enum": [
+            "video",
+            "channel"
+          ],
+          "description": "Rodzaj wyników: film lub kanał."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 10,
+          "description": "Liczba rekordów w jednej stronie odpowiedzi (1–50)."
+        },
+        {
+          "name": "page_token",
+          "type": "string",
+          "required": false,
+          "description": "Token kolejnej strony zwrócony przez poprzednie zapytanie."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "description": "Preferowany język wyników, np. pl; nie ścisły filtr."
+        },
+        {
+          "name": "published_after",
+          "type": "string",
+          "required": false,
+          "description": "Data i czas RFC 3339 ze strefą czasową."
+        },
+        {
+          "name": "published_before",
+          "type": "string",
+          "required": false,
+          "description": "Data i czas RFC 3339 ze strefą czasową."
+        },
+        {
+          "name": "order",
+          "type": "string",
+          "required": false,
+          "default": "relevance",
+          "enum": [
+            "relevance",
+            "date",
+            "viewCount",
+            "title",
+            "rating"
+          ],
+          "description": "Kolejność wyników: trafność, data, wyświetlenia, tytuł lub ocena."
+        }
+      ]
+    },
+    {
+      "name": "youtube_get_video",
+      "title": "YouTube Data API: get video",
+      "sourceId": "youtube",
+      "sourceName": "YouTube Data API (wymaga klucza)",
+      "group": "media",
+      "description": "Publiczne metadane filmu, bez transkrypcji i bez pobierania wideo.",
+      "annotations": {
+        "title": "YouTube Data API: get video",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Identyfikator filmu YouTube (11 znaków), nie URL."
+        }
+      ]
+    },
+    {
+      "name": "youtube_get_channel",
+      "title": "YouTube Data API: get channel",
+      "sourceId": "youtube",
+      "sourceName": "YouTube Data API (wymaga klucza)",
+      "group": "media",
+      "description": "Publiczne metadane kanału.",
+      "annotations": {
+        "title": "YouTube Data API: get channel",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Identyfikator kanału YouTube (UC...)."
+        }
+      ]
+    },
+    {
+      "name": "youtube_list_captions",
+      "title": "YouTube Data API: list captions",
+      "sourceId": "youtube",
+      "sourceName": "YouTube Data API (wymaga klucza)",
+      "group": "media",
+      "description": "Lista dostępnych publicznych ścieżek napisów: język, typ i identyfikator; bez treści napisów. Pusta lista oznacza brak ścieżek zwróconych przez API, nie dowód braku napisów.",
+      "annotations": {
+        "title": "YouTube Data API: list captions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Identyfikator filmu YouTube (11 znaków), nie URL."
+        }
+      ]
+    },
+    {
+      "name": "youtube_comment_threads",
+      "title": "YouTube Data API: comment threads",
+      "sourceId": "youtube",
+      "sourceName": "YouTube Data API (wymaga klucza)",
+      "group": "media",
+      "description": "Jedna strona publicznych komentarzy głównych filmu i liczba odpowiedzi; pełniejsze odpowiedzi pobierz osobno. Bez profili autorów.",
+      "annotations": {
+        "title": "YouTube Data API: comment threads",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Identyfikator filmu YouTube (11 znaków), nie URL."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 10,
+          "description": "Liczba rekordów w jednej stronie odpowiedzi (1–50)."
+        },
+        {
+          "name": "page_token",
+          "type": "string",
+          "required": false,
+          "description": "Token kolejnej strony zwrócony przez poprzednie zapytanie."
+        },
+        {
+          "name": "order",
+          "type": "string",
+          "required": false,
+          "default": "time",
+          "enum": [
+            "time",
+            "relevance"
+          ],
+          "description": "Kolejność komentarzy: czas publikacji lub trafność."
+        }
+      ]
+    },
+    {
+      "name": "youtube_comment_replies",
+      "title": "YouTube Data API: comment replies",
+      "sourceId": "youtube",
+      "sourceName": "YouTube Data API (wymaga klucza)",
+      "group": "media",
+      "description": "Jedna strona dostępnych odpowiedzi na komentarz główny; używaj nextPageToken aż do końca dostępnego zbioru.",
+      "annotations": {
+        "title": "YouTube Data API: comment replies",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Identyfikator komentarza głównego z poprzedniego odczytu."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 10,
+          "description": "Liczba rekordów w jednej stronie odpowiedzi (1–50)."
+        },
+        {
+          "name": "page_token",
+          "type": "string",
+          "required": false,
+          "description": "Token kolejnej strony zwrócony przez poprzednie zapytanie."
+        }
+      ]
+    },
     {
       "name": "bn_search_publications",
       "title": "Biblioteka Nauki: Wyszukiwanie publikacji",

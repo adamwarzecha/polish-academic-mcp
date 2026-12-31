@@ -12,7 +12,7 @@
  */
 
 export const SOURCE_GROUPS = {
-  media: "publiczne źródła medialne — YouTube (filmy, kanały i dostępne komentarze)",
+  media: "publiczne źródła medialne — YouTube i indeks prasowy Free News API",
   nauka: "publikacje, katalog Biblioteki Narodowej, repozytoria uczelni, dane badawcze, profile naukowców, rejestr repozytoriów danych (re3data), katalogi bibliotek (KVK), korpusy językowe (CLARIN-PL), graf wiedzy WikiHum",
   dane: "dane publiczne: statystyka GUS (BDL, DBW) i Eurostat, dane.gov.pl, kursy NBP, pogoda i wody (IMGW), jakość powietrza (GIOŚ), kolejki i umowy NFZ, rejestr leków, pomoc publiczna (SUDOP), adresy i działki (GUGiK), formy ochrony przyrody (GDOŚ), Otwarte Dane, MSIP i Strategia Krakowa",
   prawo: "akty prawne (ISAP, eli.gov.pl), prawo miejscowe (dzienniki wojewódzkie), prace Sejmu, orzeczenia sądów (SAOS), katalog Biblioteki Sejmowej, KRS, wykaz podatników VAT, zamówienia publiczne (BZP)",
@@ -32,6 +32,7 @@ export interface SourceDescriptor {
 }
 
 export const SOURCES = [
+  { id: "freenews", group: "media", name: "Free News API — indeks prasowy (wymaga klucza)", requiresAuth: true },
   { id: "youtube", group: "media", name: "YouTube Data API (wymaga klucza)", requiresAuth: true },
   { id: "bn", group: "nauka", name: "Biblioteka Nauki" },
   { id: "katalog_bn", group: "nauka", name: "Katalog Biblioteki Narodowej (BN Data)" },

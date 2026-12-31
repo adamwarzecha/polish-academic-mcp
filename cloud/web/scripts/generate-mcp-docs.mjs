@@ -337,6 +337,14 @@ const SOURCE_META = {
     primaryGet: null,
     notes: "Aktualny wykaz organizacji pożytku publicznego uprawnionych do otrzymania 1,5% podatku. Numer KRS z wyniku można wykorzystać w krs_get_organization.",
   },
+  freenews: {
+    portalUrl: "https://freenewsapi.ai/",
+    apiUrl: "https://freenewsapi.ai/v1/",
+    protocol: "REST JSON",
+    primarySearch: "freenews_search",
+    primaryGet: "freenews_get_article",
+    notes: "Indeks newsów; wymaga FREENEWS_API_KEY. Darmowy plan: opóźnienie 24 h i historia 30 dni. Metadane discovery, treść w indeksie tylko kiedy dostępna, konieczna niezależna weryfikacja.",
+  },
   youtube: {
     portalUrl: "https://www.youtube.com/",
     apiUrl: "https://youtube.googleapis.com/youtube/v3",

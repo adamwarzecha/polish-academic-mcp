@@ -199,6 +199,8 @@ const expectedToolNames = [
   "wiedza_search_norms",
   "wikihum_get_entity",
   "wikihum_search",
+  "freenews_search",
+  "freenews_get_article",
   "youtube_comment_replies",
   "youtube_comment_threads",
   "youtube_get_channel",
@@ -374,7 +376,7 @@ test("handshake MCP zgłasza wersję serwera 1.5.0", () => {
   assert.equal(client.getServerVersion()?.version, targetVersion);
 });
 
-test("tools/list zachowuje dokładnie 203 stabilne identyfikatory", () => {
+test("tools/list zachowuje dokładnie 205 stabilne identyfikatory", () => {
   assert.deepEqual(tools.map(({ name }) => name).sort(), [...expectedToolNames].sort());
 });
 

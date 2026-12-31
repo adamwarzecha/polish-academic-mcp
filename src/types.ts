@@ -2,6 +2,7 @@ import type { CacheStore } from "./cache.js";
 
 export interface Env {
   CACHE_KV: CacheStore;
+  FREENEWS_API_KEY?: string;
   YOUTUBE_API_KEY?: string;
 
   /** GUS BDL API — optional client id (higher rate limits). Sent as X-ClientId. */
