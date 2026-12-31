@@ -1,10 +1,10 @@
 {
   "version": "1.5.0",
   "stats": {
-    "sourcesCount": 98,
+    "sourcesCount": 99,
     "groupsCount": 6,
     "routerToolsCount": 3,
-    "granularToolsCount": 209,
+    "granularToolsCount": 212,
     "clientsCount": 22,
     "autoClientsCount": 13,
     "manualClientsCount": 9
@@ -255,6 +255,24 @@
     }
   ],
   "sources": [
+    {
+      "id": "commoncrawl",
+      "group": "media",
+      "name": "Common Crawl: archiwalny indeks adresów URL",
+      "requiresAuth": false,
+      "localOnly": false,
+      "portalUrl": "https://www.commoncrawl.org/",
+      "apiUrl": "https://index.commoncrawl.org/",
+      "protocol": "CDXJ JSON Lines",
+      "notes": "Dokładny publiczny URL w jednym indeksie, wskaźniki WARC i ograniczony odczyt pojedynczej dozwolonej kopii; bez masowych zapytań.",
+      "primarySearch": null,
+      "primaryGet": null,
+      "operations": [
+        "commoncrawl_indexes",
+        "commoncrawl_lookup",
+        "commoncrawl_capture"
+      ]
+    },
     {
       "id": "mediacloud",
       "group": "media",
@@ -1936,6 +1954,138 @@
     }
   ],
   "granularTools": [
+    {
+      "name": "commoncrawl_indexes",
+      "title": "Common Crawl: indexes",
+      "sourceId": "commoncrawl",
+      "sourceName": "Common Crawl — archiwalny indeks adresów URL",
+      "group": "media",
+      "description": "Pobierz katalog indeksów archiwum Common Crawl i wybierz konkretną kolekcję z datami.",
+      "annotations": {
+        "title": "Common Crawl: indexes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 10,
+          "description": "Liczba indeksów."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "default": 0,
+          "description": "Przesunięcie listy."
+        }
+      ]
+    },
+    {
+      "name": "commoncrawl_lookup",
+      "title": "Common Crawl: lookup",
+      "sourceId": "commoncrawl",
+      "sourceName": "Common Crawl — archiwalny indeks adresów URL",
+      "group": "media",
+      "description": "Odszukaj kopie dokładnego publicznego URL w jednym indeksie Common Crawl. Zwraca czas pozyskania i wskaźniki WARC (zakres bajtów), bez treści. Nie jest wyszukiwaniem słów kluczowych. Nie ponawiaj automatycznie ani równolegle.",
+      "annotations": {
+        "title": "Common Crawl: lookup",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Dokładny publiczny adres URL bez wildcardów."
+        },
+        {
+          "name": "index",
+          "type": "string",
+          "required": true,
+          "description": "Identyfikator kolekcji z commoncrawl_indexes."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "description": "Początek przedziału czasu pozyskania w UTC, RRRRMMDDggmmss."
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Koniec przedziału czasu pozyskania w UTC, RRRRMMDDggmmss."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 10,
+          "description": "Maksymalna liczba zwróconych kopii."
+        }
+      ]
+    },
+    {
+      "name": "commoncrawl_capture",
+      "title": "Common Crawl: capture",
+      "sourceId": "commoncrawl",
+      "sourceName": "Common Crawl — archiwalny indeks adresów URL",
+      "group": "media",
+      "description": "Odczytaj pojedynczy ograniczony rekord WARC po wyniku commoncrawl_lookup, tylko przy potwierdzonym legalnym publicznym dostępie. Zachowuje źródło, datę, hash i niezweryfikowany tekst. Bez obchodzenia ograniczeń i automatycznych ponowień.",
+      "annotations": {
+        "title": "Common Crawl: capture",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Dokładny URL z rekordu indeksu."
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": true,
+          "description": "Nazwa WARC z rekordu indeksu."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": true,
+          "description": "Przesunięcie bajtowe z indeksu."
+        },
+        {
+          "name": "length",
+          "type": "integer",
+          "required": true,
+          "description": "Długość rekordu z indeksu, maksymalnie 256 KiB."
+        },
+        {
+          "name": "timestamp",
+          "type": "string",
+          "required": true,
+          "description": "Czas pozyskania z indeksu."
+        },
+        {
+          "name": "public_access_confirmed",
+          "type": "boolean",
+          "required": true,
+          "description": "Potwierdzono uprawnienie do odczytu publicznej kopii; nie służy do obejścia paywalla ani innych blokad."
+        }
+      ]
+    },
     {
       "name": "mediacloud_collections",
       "title": "Media Cloud: collections",

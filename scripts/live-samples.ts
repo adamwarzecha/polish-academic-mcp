@@ -1,5 +1,8 @@
 /** Minimal schema-valid arguments used by the live smoke runner. */
 export const LIVE_SAMPLE_ARGS: Record<string, Record<string, unknown>> = {
+  commoncrawl_capture: { query: "https://commoncrawl.org/get-started", filename: "crawl-data/CC-MAIN-2025-43/segments/1759648664410.92/warc/CC-MAIN-20251016175923-20251016205923-00549.warc.gz", offset: 160581106, length: 12695, timestamp: "20251016192109", public_access_confirmed: true },
+  commoncrawl_indexes: { limit: 3 },
+  commoncrawl_lookup: { query: "https://commoncrawl.org/get-started", index: "CC-MAIN-2025-43", limit: 2 },
   mediacloud_collections: { query: "Poland", limit: 3 },
   mediacloud_sources: { query: "pap.pl", limit: 3 },
   mediacloud_search: { query: "university", from: "2026-06-10", to: "2026-06-16", collection_ids: [34412234], limit: 2 },

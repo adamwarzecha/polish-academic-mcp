@@ -33,6 +33,12 @@ export interface Scenario {
 
 export const SCENARIOS: Scenario[] = [
   {
+    id: "commoncrawl-capture-discovery",
+    source: "commoncrawl",
+    question: "Odszukaj kopię dokładnego URL w historycznym indeksie Common Crawl.",
+    steps: [{ tool: "commoncrawl_indexes", args: { limit: 3 } }, { tool: "commoncrawl_lookup", args: { query: "https://commoncrawl.org/get-started", index: "CC-MAIN-2025-43", limit: 2 } }, { tool: "commoncrawl_capture", args: { query: "https://commoncrawl.org/get-started", filename: "crawl-data/CC-MAIN-2025-43/segments/1759648664410.92/warc/CC-MAIN-20251016175923-20251016205923-00549.warc.gz", offset: 160581106, length: 12695, timestamp: "20251016192109", public_access_confirmed: true } }],
+  },
+  {
     id: "mediacloud-historical-discovery",
     source: "mediacloud",
     question: "Znajdź kolekcje i źródła prasowe, sprawdź liczbę i metadane publikacji historycznych.",

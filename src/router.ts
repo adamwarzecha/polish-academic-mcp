@@ -64,6 +64,7 @@ export interface CapturedTool {
 }
 
 export const PRIMARY_SEARCH_TOOL_BY_SOURCE: Partial<Record<SourceId, string | null>> = {
+  commoncrawl: null, // explicit exact URL lookup only, no keyword fan-out
   mediacloud: "mediacloud_search",
   freenews: "freenews_search",
   youtube: "youtube_search",
@@ -166,6 +167,7 @@ export const PRIMARY_SEARCH_TOOL_BY_SOURCE: Partial<Record<SourceId, string | nu
 };
 
 export const PRIMARY_GET_TOOL_BY_SOURCE: Partial<Record<SourceId, string | null>> = {
+  commoncrawl: null,
   mediacloud: null,
   freenews: "freenews_get_article",
   youtube: "youtube_get_video",
@@ -571,7 +573,7 @@ const NON_RECORD_KEYS = new Set(["category", "categories", "institution", "relat
 
 export function extractDeepenCandidates(sourceId: string, rawText: string, limit = 8): DeepenCandidate[] {
   // Media Cloud provides discovery only; its IDs are not get_record lookup keys.
-  if (sourceId === "mediacloud") return [];
+  if (sourceId === "mediacloud" || sourceId === "commoncrawl") return [];
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawText);

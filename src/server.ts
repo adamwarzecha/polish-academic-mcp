@@ -101,6 +101,7 @@ import {
 } from "./tools/warszawa-lublin-ap.js";
 import { registerAgadTools, registerPostdiplomaTools } from "./tools/agad-postdiploma.js";
 import { registerKrakowMsipTools, registerKrakowOdTools, registerKrakowStrategiaTools } from "./tools/krakow.js";
+import { registerCommonCrawlTools } from "./tools/commoncrawl.js";
 import { registerMediaCloudTools } from "./tools/mediacloud.js";
 import { registerFreeNewsTools } from "./tools/freenews.js";
 import { registerYoutubeTools } from "./tools/youtube.js";
@@ -136,6 +137,7 @@ type RegisterFn = (server: McpServer, env: Env) => void;
 
 // Record over SourceId: adding a source to src/sources.ts without mapping it here fails to compile.
 const REGISTER: Record<SourceId, RegisterFn> = {
+  commoncrawl: registerCommonCrawlTools,
   mediacloud: registerMediaCloudTools,
   freenews: registerFreeNewsTools,
   youtube: registerYoutubeTools,

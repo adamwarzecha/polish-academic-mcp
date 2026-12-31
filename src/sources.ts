@@ -32,6 +32,7 @@ export interface SourceDescriptor {
 }
 
 export const SOURCES = [
+  { id: "commoncrawl", group: "media", name: "Common Crawl — archiwalny indeks adresów URL" },
   { id: "mediacloud", group: "media", name: "Media Cloud — historyczny indeks prasy (wymaga klucza)", requiresAuth: true },
   { id: "freenews", group: "media", name: "Free News API — indeks prasowy (wymaga klucza)", requiresAuth: true },
   { id: "youtube", group: "media", name: "YouTube Data API (wymaga klucza)", requiresAuth: true },

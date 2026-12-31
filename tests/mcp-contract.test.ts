@@ -199,6 +199,9 @@ const expectedToolNames = [
   "wiedza_search_norms",
   "wikihum_get_entity",
   "wikihum_search",
+  "commoncrawl_indexes",
+  "commoncrawl_lookup",
+  "commoncrawl_capture",
   "mediacloud_search",
   "mediacloud_count",
   "mediacloud_collections",
@@ -380,7 +383,7 @@ test("handshake MCP zgłasza wersję serwera 1.5.0", () => {
   assert.equal(client.getServerVersion()?.version, targetVersion);
 });
 
-test("tools/list zachowuje dokładnie 209 stabilne identyfikatory", () => {
+test("tools/list zachowuje dokładnie 212 stabilne identyfikatory", () => {
   assert.deepEqual(tools.map(({ name }) => name).sort(), [...expectedToolNames].sort());
 });
 
