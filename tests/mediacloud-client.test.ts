@@ -49,7 +49,7 @@ test("existing PAMCP router: find collections, scoped historical search, deny un
   const c=await client.callTool({name:"search",arguments:{operation:"mediacloud_collections",filters:{query:"Poland"},format:"raw"}});
   assert.ok(!c.isError,JSON.stringify(c));assert.match(JSON.stringify(c),/Poland/);
   const s=await client.callTool({name:"search",arguments:{query:date.q,sources:["mediacloud"],filters:{from:date.start,to:date.end,collection_ids:[123]},format:"raw"}});
-  assert.ok(!s.isError,JSON.stringify(s));assert.match(JSON.stringify(s),/example.com/);
+  assert.ok(!s.isError,JSON.stringify(s));assert.match(JSON.stringify(s),/example.com/); assert.ok(!JSON.stringify(s).includes("REKORDY DO POGŁĘBIENIA"));
   const denied=await client.callTool({name:"search",arguments:{operation:"mediacloud_search",filters:{query:date.q,from:date.start,to:date.end},format:"raw"}});
   assert.ok(denied.isError||JSON.stringify(denied).includes("wskaż kolekcję"),JSON.stringify(denied));assert.equal(calls,2);
  }finally{await client.close();await server.close();globalThis.fetch=originalFetch;}

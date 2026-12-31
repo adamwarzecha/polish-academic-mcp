@@ -570,6 +570,8 @@ export interface DeepenCandidate {
 const NON_RECORD_KEYS = new Set(["category", "categories", "institution", "relationships"]);
 
 export function extractDeepenCandidates(sourceId: string, rawText: string, limit = 8): DeepenCandidate[] {
+  // Media Cloud provides discovery only; its IDs are not get_record lookup keys.
+  if (sourceId === "mediacloud") return [];
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawText);
